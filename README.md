@@ -68,7 +68,7 @@ Deleting `PaperPlane/dev/pp-menu` from the card on a computer also brings the no
 - Colours of popular terminal schemes in **Settings > Appearance**, in any theme: Catppuccin, Dracula, Nord, Gruvbox,
   Solarized, Tokyo Night, Rosé Pine, One Dark, Ayu and Synthwave '84. **Background** and **Accent colour** are chosen
   separately; "Default" is MinUI's black, with the selected name in the text's own colour.
-- Font and the preview video settings are hidden in this look, where they do nothing.
+- Font, Text size and the preview video settings are hidden in this look, where they do nothing.
 - Plainer system names:
 
 | PaperPlane | Here |
@@ -100,7 +100,6 @@ sh minui/package.sh   # writes out/minui-style.zip
 
 ## Known issues
 
-- Text size does nothing in this theme.
 - Names in Japanese, Chinese or Korean use PaperPlane's own font, as BPreplay has no such characters.
 
 ## Licences

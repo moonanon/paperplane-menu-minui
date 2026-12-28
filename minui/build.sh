@@ -11,6 +11,6 @@ out/genfont minui/font/BPreplayBold.otf >src/core/mui_font.h
 # THEMEC_ID: the theme converter on the device is v0.2.0's own, and the menu must name that one.
 "$engine" run --rm --name pp-minui-build --platform linux/arm64 -v "$PWD":/w:z -w /w alpine:3.21 sh -c \
 	'apk add -q --no-progress gcc musl-dev linux-headers make &&
-	 make device PLATFORM=h700 THEMEC_ID=2018655454-1182780 PP_VERSION='"$(git describe --always --dirty --exclude='*' --abbrev=12)"' &&
+	 make device CC="sh minui/cc.sh" PLATFORM=h700 THEMEC_ID=2018655454-1182780 PP_VERSION='"$(git describe --always --dirty --exclude='*' --abbrev=12)"' &&
 	 chown -R '"$(id -u):$(id -g)"' out/device-h700'
 sha256sum out/device-h700/pp-menu

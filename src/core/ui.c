@@ -816,7 +816,7 @@ static int row_shown(int kind)
 		return pp_psp_sa_available();
 	case SET_TAP_TO_POWER:
 		return pp_power_hold_available();
-	case SET_FONT: case SET_GAME_VIDEO: case SET_GAME_VIDEO_AUDIO: /* the MinUI look has its own font and no previews */
+	case SET_FONT: case SET_TEXT_SIZE: case SET_GAME_VIDEO: case SET_GAME_VIDEO_AUDIO: /* the MinUI look: its own font at one size, no previews */
 		return !mui_theme();
 	case SET_GAME_LIST: /* a theme with Flip, its pack read (flip.h) */
 		return flip_offered();
