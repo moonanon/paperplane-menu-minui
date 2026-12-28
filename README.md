@@ -15,9 +15,16 @@ PaperPlane v0.2.0, and is made for the Anbernic RG40XX V.
 
 The pictures are the menu itself, drawn on a PC with made-up games and networks.
 
-Some of the colours to choose from:
+Some of the colours to choose from, as background and accent; any two go together:
 
-![Nine colour schemes](minui/screenshots/colours.png)
+| | |
+| --- | --- |
+| ![Gruvbox Dark, One Dark Green](minui/screenshots/colours/gruvbox-dark_one-dark-green.png)<br>Gruvbox Dark, One Dark Green | ![The same in Settings](minui/screenshots/colours/gruvbox-dark_one-dark-green_settings.png)<br>The same in Settings |
+| ![Synthwave '84, Synthwave Pink](minui/screenshots/colours/synthwave-84_synthwave-pink.png)<br>Synthwave '84, Synthwave Pink | ![Synthwave '84, Synthwave Cyan](minui/screenshots/colours/synthwave-84_synthwave-cyan_settings.png)<br>Synthwave '84, Synthwave Cyan |
+| ![Catppuccin Mocha, Catppuccin Mauve](minui/screenshots/colours/catppuccin-mocha_catppuccin-mauve.png)<br>Catppuccin Mocha, Catppuccin Mauve | ![Dracula, Dracula Purple](minui/screenshots/colours/dracula_dracula-purple.png)<br>Dracula, Dracula Purple |
+| ![Nord, Nord Frost](minui/screenshots/colours/nord_nord-frost.png)<br>Nord, Nord Frost | ![Tokyo Night, Tokyo Night Blue](minui/screenshots/colours/tokyo-night_tokyo-night-blue.png)<br>Tokyo Night, Tokyo Night Blue |
+| ![Rosé Pine, Rosé Pine Rose](minui/screenshots/colours/rose-pine_rose-pine-rose.png)<br>Rosé Pine, Rosé Pine Rose | ![Ayu Dark, Ayu Gold](minui/screenshots/colours/ayu-dark_ayu-gold.png)<br>Ayu Dark, Ayu Gold |
+| ![Solarized Light, Solarized Cyan](minui/screenshots/colours/solarized-light_solarized-cyan.png)<br>Solarized Light, Solarized Cyan | ![Gruvbox Light, Gruvbox Yellow](minui/screenshots/colours/gruvbox-light_gruvbox-yellow.png)<br>Gruvbox Light, Gruvbox Yellow |
 
 A name too long for its row scrolls while selected:
 
