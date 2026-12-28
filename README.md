@@ -54,6 +54,10 @@ Deleting `PaperPlane/dev/pp-menu` from the card on a computer also brings the no
 - Six big rows a page, with no title bar and no box art. A name too long for its row scrolls while selected.
 - Clock, Bluetooth, Wi-Fi and battery in one dark pill; button hints in pills at the bottom.
 - The same look in Settings and everything under it: Wi-Fi, Bluetooth, Files, Scraper, Recent games and the rest.
+- Colours of popular terminal schemes in **Settings > Appearance**, in any theme: Catppuccin, Dracula, Nord, Gruvbox,
+  Solarized, Tokyo Night, Rosé Pine, One Dark, Ayu and Synthwave '84. **Background** and **Accent colour** are chosen
+  separately; "Default" is MinUI's black, with the selected name in the text's own colour.
+- Font and the preview video settings are hidden in this look, where they do nothing.
 - Plainer system names:
 
 | PaperPlane | Here |

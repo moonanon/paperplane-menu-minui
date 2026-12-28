@@ -360,8 +360,9 @@ void test_settings_view_accent(void)
 	static const char *const fonts[] = { "Theme", "Classic", "Rounded", "Recursive", "Ubuntu", "Departure" };
 	static const char *const font_words[] = { "theme", "classic", "rounded", "recursive", "ubuntu", "departure" };
 	for (int i = 0; i <= 7; i++) {
-		pp_setting_value(&s, SET_ACCENT, v, sizeof v); CHECK_STR(v, accents[i % 7]);
-		pp_setting_value(&s, SET_BACKGROUND, v, sizeof v); CHECK_STR(v, bgs[i % 7]);
+		/* PaperPlane's own first, then the terminal schemes' (the round's end: below). */
+		pp_setting_value(&s, SET_ACCENT, v, sizeof v); CHECK_STR(v, i < 7 ? accents[i] : pp_accents[PP_ACCENT_OWN].name);
+		pp_setting_value(&s, SET_BACKGROUND, v, sizeof v); CHECK_STR(v, i < 7 ? bgs[i] : pp_palettes[PP_BG_OWN].name);
 		pp_setting_value(&s, SET_FONT, v, sizeof v); CHECK_STR(v, fonts[i % 6]);
 		n = pp_settings_format(&s, buf, sizeof buf);
 		char want[40];

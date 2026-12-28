@@ -1361,8 +1361,8 @@ def _pixel_shelf_move(c):
 
 @scene("accents")
 def _accents(c):
-    """Settings > Accent colour from Green round the values: Amber, Rose, Violet, Theme (the theme's: Hangar's green),
-    Blue, Teal; the home screen, a game list and the power dialog in Teal."""
+    """Settings > Accent colour from Green round the values: Amber, Rose, Violet, the two Catppuccin
+    ones and Dracula Purple; the home screen, a game list and the power dialog in that."""
     c.power_ask = True
     few_systems(c)
     c.settings("accent=green\n")
@@ -1386,7 +1386,9 @@ def background_scene(key):
 
 
 # One dark and one light background in every tour; the others' on request (--only background-black, ...).
-for _key in ("charcoal", "black", "slate", "white", "beige", "sand"):
+for _key in ("charcoal", "black", "slate", "white", "beige", "sand", "catppuccin-mocha", "catppuccin-latte", "dracula", "nord",
+             "gruvbox-dark", "gruvbox-light", "solarized-dark", "solarized-light", "tokyo-night", "rose-pine", "one-dark",
+             "ayu-dark", "ayu-mirage", "ayu-light", "synthwave-84"):
     scene("background-" + _key, on_request=_key not in ("slate", "white"))(background_scene(_key))
 
 

@@ -11208,14 +11208,25 @@ class TestSettingsChoices(SettingsCase):
         self.assertIn("\nscreen_off_s=60\n", self.saved())
 
     def test_up_and_down_go_round_and_the_shoulders_a_page(self):
-        """Accent colour has seven choices: Up from the first is the last, Down the first again; R1 the last, L1 the first."""
-        self.go(self.row("accent") + "press A\nsnap first\npress UP\nsnap last\npress DOWN\nsnap round\npress R1\nsnap r1\npress L1\n"
+        """Font has six choices, on one page: Up from the first is the last, Down the first again; R1 the last, L1 the first."""
+        self.go(self.row("font") + "press A\nsnap first\npress UP\nsnap last\npress DOWN\nsnap round\npress R1\nsnap r1\npress L1\n"
                 "snap l1\npress RIGHT\nsnap right\npress LEFT\nsnap left\n", "theme=hangar-list\n")
         for name in ("round", "l1", "left"):
             self.assertEqual(self.pixels("first"), self.pixels(name), name)
         for name in ("r1", "right"):
             self.assertEqual(self.pixels("last"), self.pixels(name), name)
         self.assertNotEqual(self.pixels("first"), self.pixels("last"))
+
+    def test_a_long_list_goes_a_page_at_a_time(self):
+        """Accent colour's list is longer than a page: Up from the first is the last, on another page; R1 gets there in
+        more than one press and stops, L1 as many back."""
+        self.go(self.row("accent") + "press A\nsnap first\npress UP\nsnap last\npress DOWN\nsnap round\npress R1\nsnap page\n" +
+                "press R1\n" * 5 + "snap end\n" + "press L1\n" * 6 + "snap start\n", "theme=hangar-list\n")
+        self.assertEqual(self.pixels("first"), self.pixels("round"))
+        self.assertEqual(self.pixels("first"), self.pixels("start"))
+        self.assertEqual(self.pixels("last"), self.pixels("end"))
+        for name in ("first", "last"):
+            self.assertNotEqual(self.pixels(name), self.pixels("page"), name)
 
     def test_numbers_and_on_off_take_a_as_before(self):
         """A is one step up on Volume and changes Resume game; a dimmed row does nothing. None opens a list."""

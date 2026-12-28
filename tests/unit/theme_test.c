@@ -25,8 +25,8 @@ static int near(pp_px a, pp_px b)
 void test_themes(void)
 {
 	for (int i = 0; i < PP_ACCENT_COUNT; i++) {
-		/* White text on every preset at 4.5:1 (a preset sets selected_text to white). */
-		CHECK(pp_contrast(0xFFFFFFu, pp_accents[i].colour) >= 4.5);
+		/* White text on PaperPlane's own presets at 4.5:1. */
+		if (i < PP_ACCENT_OWN) CHECK(pp_contrast(0xFFFFFFu, pp_accents[i].colour) >= 4.5);
 		for (int j = 0; j < i; j++) {
 			CHECK(strcmp(pp_accents[i].key, pp_accents[j].key) != 0);
 			CHECK(pp_accents[i].colour != pp_accents[j].colour);
@@ -85,16 +85,26 @@ void test_palettes(void)
 		/* A key that is on: its label in selected_text. */
 		CHECK(pp_contrast(r->selected_text, r->toggle) >= 4.5);
 		for (int i = 0; i < PP_ACCENT_COUNT; i++) {
-			const pp_px a = pp_accents[i].colour;
+			struct pp_roles hangar, o;
+			pp_roles_hangar(&hangar);
+			pp_roles_resolve(&hangar, b, i, &o);
+			const pp_px a = o.selected_row;
+			if (b < PP_BG_OWN && i < PP_ACCENT_OWN) {
+				CHECK_EQ(a, pp_accents[i].colour);
+				CHECK_EQ(o.selected_text, 0xFFFFFFu);
+				CHECK_EQ(o.toggle, r->toggle);
+			}
+			CHECK(pp_contrast(o.selected_text, o.toggle) >= 4.5);
+			CHECK(reads(p, pp_accents[i].key, o.hint_key, 4.5));
 			/* The selected row: its text at 4.5:1, the row itself standing off the screen. */
-			double sel = pp_contrast(r->selected_text, a), on_bg = pp_contrast(a, r->background);
+			double sel = pp_contrast(o.selected_text, a), on_bg = pp_contrast(a, r->background);
 			if (sel < 4.5 || on_bg < 1.8)
 				fprintf(stderr, "background %s, accent %s: text on it %.2f, on the screen %.2f\n", p->key, pp_accents[i].key, sel, on_bg);
 			CHECK(sel >= 4.5);
 			CHECK(on_bg >= 1.8);
 		}
 	}
-	CHECK_EQ(light, 3); /* three light, three dark */
+	CHECK_EQ(light, 7); /* three of PaperPlane's, four of the schemes' */
 }
 
 /* The hint rule (theme.h pp_hint_key) gives the tables it replaced: the six presets on the six Backgrounds, each
@@ -102,7 +112,7 @@ void test_palettes(void)
 void test_hint_rule(void)
 {
 	/* The tables as they were, pp_palettes' then pp_accents' order. */
-	static const pp_px table[PP_BG_COUNT][PP_ACCENT_COUNT] = {
+	static const pp_px table[PP_BG_OWN][PP_ACCENT_OWN] = {
 		{ 0x6A8FCDu, 0x4B9892u, 0x50A06Eu, 0xC77E47u, 0xD8708Au, 0xA77EE8u }, /* Charcoal */
 		{ 0x6087CAu, 0x3F918Bu, 0x38935Au, 0xBF6D2Eu, 0xD25977u, 0x9969E4u }, /* Black */
 		{ 0x809FD4u, 0x63A6A1u, 0x67AC81u, 0xCE8F5Fu, 0xDB7D94u, 0xAF89EAu }, /* Slate */
@@ -111,9 +121,9 @@ void test_hint_rule(void)
 		{ 0x20478Au, 0x0B534Du, 0x0E5328u, 0x753606u, 0x8F0E2Du, 0x5720AEu }, /* Sand */
 	};
 	int moved = 0;
-	for (int b = 0; b < PP_BG_COUNT; b++) {
+	for (int b = 0; b < PP_BG_OWN; b++) {
 		const struct pp_roles *r = &pp_palettes[b].r;
-		for (int i = 0; i < PP_ACCENT_COUNT; i++) {
+		for (int i = 0; i < PP_ACCENT_OWN; i++) {
 			pp_px h = pp_hint_key(pp_accents[i].colour, r->background, r->panel);
 			if (!near(h, table[b][i]))
 				fprintf(stderr, "background %s, accent %s: hint %06X, table %06X\n", pp_palettes[b].key, pp_accents[i].key, h, table[b][i]);
@@ -225,20 +235,33 @@ void test_roles_resolve(void)
 	pp_roles_resolve(&t, PP_BG_WHITE, 4, &out);
 	CHECK_EQ(out.background, 0xFFFFFFu); CHECK_EQ(out.accent, pp_accents[4].colour);
 	CHECK_EQ(out.hint_key, pp_hint_key(pp_accents[4].colour, 0xFFFFFFu, pp_palettes[PP_BG_WHITE].r.panel));
-	/* A theme with a white selected row and black text on it: with the accent left at Theme, the row and its text read
-	 * on every palette. A dark one keeps the white row, a light one gets a row in its text's colour. */
+	/* A theme with a white selected row, black text on it and white text: with the accent left at Theme, the row takes
+	 * every palette's text colour and its text the background's. */
 	struct pp_roles w = t;
 	w.background = w.selected_text = 0x000000u;
 	w.text = w.accent = w.selected_row = w.title_line = 0xFFFFFFu;
 	for (int b = 0; b < PP_BG_COUNT; b++) {
 		const struct pp_roles *p = &pp_palettes[b].r;
 		pp_roles_resolve(&w, b, PP_SET_THEME, &out);
+		CHECK_EQ(out.selected_row, p->text); CHECK_EQ(out.selected_text, p->background);
+		CHECK_EQ(out.accent, p->text); CHECK_EQ(out.title_line, p->text);
 		CHECK(pp_contrast(out.selected_text, out.selected_row) >= 4.5);
-		CHECK(pp_contrast(out.selected_row, out.background) >= 4.5);
-		CHECK(pp_contrast(out.accent, out.background) >= 4.5);
-		CHECK_EQ(out.selected_row, pp_dark(p->background) ? 0xFFFFFFu : p->text);
-		CHECK_EQ(out.selected_text, pp_dark(p->background) ? 0x000000u : 0xFFFFFFu);
+		CHECK(pp_contrast(out.selected_text, out.toggle) >= 4.5);
 	}
+	/* A light row of its own colour stays, with black text, while it stands off the background. */
+	w.accent = w.selected_row = w.title_line = 0xF1FA8Cu;
+	pp_roles_resolve(&w, PP_BG_DEFAULT, PP_SET_THEME, &out);
+	CHECK_EQ(out.selected_row, 0xF1FA8Cu); CHECK_EQ(out.selected_text, 0x000000u);
+	pp_roles_resolve(&w, PP_BG_WHITE, PP_SET_THEME, &out);
+	CHECK_EQ(out.selected_row, out.text); CHECK_EQ(out.selected_text, 0xFFFFFFu);
+	/* A light preset has dark text; on a light background it is darkened until it stands off it. */
+	int light_preset = -1;
+	for (int i = 0; i < PP_ACCENT_COUNT; i++)
+		if (!strcmp(pp_accents[i].key, "gruvbox-yellow")) light_preset = i;
+	pp_roles_resolve(&t, PP_BG_DEFAULT, light_preset, &out);
+	CHECK_EQ(out.selected_row, 0xFABD2Fu); CHECK_EQ(out.selected_text, 0x000000u);
+	pp_roles_resolve(&t, PP_BG_WHITE, light_preset, &out);
+	CHECK(out.selected_row != 0xFABD2Fu && pp_contrast(out.selected_row, 0xFFFFFFu) >= 1.8);
 	/* Out of range: the default palette and preset. */
 	pp_roles_resolve(&t, PP_BG_COUNT, -7, &out);
 	CHECK_EQ(out.background, pp_palettes[PP_BG_DEFAULT].r.background);

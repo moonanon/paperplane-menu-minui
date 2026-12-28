@@ -51,9 +51,10 @@ extern const char *const pp_role_names[PP_ROLE_COUNT];
 struct pp_accent {
 	const char *key;  /* in settings.txt: accent=<key> */
 	const char *name; /* on the Settings page, in English (lang.h: pp_tr where drawn) */
-	pp_px colour;     /* white text on it has a contrast of at least 4.5:1 (tests/unit/theme_test.c) */
+	pp_px colour;
 };
-#define PP_ACCENT_COUNT 6
+#define PP_ACCENT_COUNT 22
+#define PP_ACCENT_OWN 6 /* PaperPlane's, white text on each at 4.5:1; then terminal schemes' */
 #define PP_ACCENT_DEFAULT 2 /* Green */
 extern const struct pp_accent pp_accents[PP_ACCENT_COUNT];
 
@@ -64,7 +65,8 @@ struct pp_palette {
 	const char *name; /* on the Settings page, in English (lang.h: pp_tr where drawn) */
 	struct pp_roles r;
 };
-#define PP_BG_COUNT 6
+#define PP_BG_COUNT 21
+#define PP_BG_OWN 6 /* PaperPlane's; then terminal schemes' */
 #define PP_BG_DEFAULT 0 /* Charcoal */
 #define PP_BG_WHITE 3   /* the light palette whose status colours light themes derive (pp_roles_derive) */
 extern const struct pp_palette pp_palettes[PP_BG_COUNT];
@@ -111,10 +113,14 @@ pp_px pp_rating_gold(pp_px background);
 void pp_roles_derive(struct pp_roles *r, unsigned given);
 
 /* The roles in force: base roles from the theme (background PP_SET_THEME) or the palette, the accent family from the
- * theme (accent PP_SET_THEME) or the preset. A preset sets accent, selected_row and title_line to its colour and
- * selected_text to white. A palette with the theme's accent, where white does not read on the theme's selected row
- * (a white one): accent roles too near the background take the text's colour, selected_text is black or white. hint_key: the theme's while both are the theme's, else pp_hint_key of the accent in force
- * on the background and panel in force. An index out of range counts as the default palette or preset. */
+ * theme (accent PP_SET_THEME) or the preset. A preset sets accent, selected_row and title_line to its colour, moved
+ * towards the text where it is under 1.8:1 on the background, and selected_text to white where that reads on it at
+ * 4.5:1, else to black or white. A palette with the theme's accent, where its white selected_text does not read on the
+ * theme's selected row (a light one): accent roles in the theme's text colour, or too near the background, take the
+ * palette's text colour, and selected_text its background (or black or white on a row that stays the theme's). toggle
+ * moves towards selected_row until selected_text reads on it. hint_key: the theme's while both are the theme's, else
+ * pp_hint_key of the accent in force on the background and panel in force. An index out of range counts as the default
+ * palette or preset. */
 void pp_roles_resolve(const struct pp_roles *theme, int background, int accent, struct pp_roles *out);
 
 /* The roles every screen draws with (ui_colours.h ROLE): Hangar's until pp_roles_use. */

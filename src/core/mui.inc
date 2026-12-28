@@ -162,6 +162,9 @@ static int mui_status(void)
 	return left;
 }
 
+/* A button's name on its ROLE.text pill: MinUI's grey, or the background's colour where the grey does not read. */
+static pp_px mui_key_text(void) { return pp_contrast(0x999999u, ROLE.text) >= 2.8 ? 0x999999u : ROLE.background; }
+
 struct mui_hint { char key[16], word[40]; int w; };
 
 /* One hint: its button in white (a circle for one letter), its word after it. */
@@ -186,7 +189,7 @@ static void mui_hint_group(const struct mui_hint *const *h, int n, int right, in
 		const struct pp_aafont *f = one ? &mui_f24 : &mui_f20;
 		const int kw = pp_aa_width(f, h[i]->key), bw = one ? 40 : kw + 20;
 		mui_pill(x, y + 10, bw, 40, ROLE.text);
-		pp_aa_text(f, x + (bw - kw) / 2, mui_text_y(f, y, MUI_PILL), h[i]->key, 0x999999, 256);
+		pp_aa_text(f, x + (bw - kw) / 2, mui_text_y(f, y, MUI_PILL), h[i]->key, mui_key_text(), 256);
 		x += bw + 10;
 		x = pp_aa_text(&mui_f24, x, mui_text_y(&mui_f24, y, MUI_PILL), h[i]->word, ROLE.text, 256) + gap;
 	}
@@ -265,7 +268,7 @@ static void mui_tabs(void)
 	x += 10;
 	for (int i = 0; i < 2; i++) {
 		mui_pill(x, y + 10, bw, 40, ROLE.text);
-		pp_aa_text(&mui_f20, x + (bw - pp_aa_width(&mui_f20, key[i])) / 2, mui_text_y(&mui_f20, y, MUI_PILL), key[i], 0x999999, 256);
+		pp_aa_text(&mui_f20, x + (bw - pp_aa_width(&mui_f20, key[i])) / 2, mui_text_y(&mui_f20, y, MUI_PILL), key[i], mui_key_text(), 256);
 		x += bw + 14;
 		if (!i) x = pp_aa_text(&mui_f32, x, mui_text_y(&mui_f32, y, MUI_PILL), name, ROLE.text, 256) + 14;
 	}
