@@ -15,6 +15,10 @@ PaperPlane v0.2.0, and is made for the Anbernic RG40XX V.
 
 The pictures are the menu itself, drawn on a PC with made-up games and networks.
 
+Some of the colours to choose from:
+
+![Nine colour schemes](minui/screenshots/colours.png)
+
 A name too long for its row scrolls while selected:
 
 ![A long name scrolling](minui/screenshots/scrolling.gif)
