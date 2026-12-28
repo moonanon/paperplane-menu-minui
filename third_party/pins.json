@@ -1,0 +1,164 @@
+{
+  "comment": "Pinned upstream source of the menu's own parts (the media helper's ffmpeg and tinyalsa, the QR code generator, the theme converter's stb_image, stb_truetype and LZ4, the Spleen font, the Noto Sans SC fonts, the cell fonts (Rounded M+, Recursive, Ubuntu Mono, Departure Mono), RetroArch's assets, the games' shader sharp-bilinear-simple). scripts/fetch_sources.sh puts each archive in out/src from the download cache (PP_DL, shared with PaperPlane's builders; the network only for an archive the cache lacks) and checks the hash. RetroArch's and the cores' sources are PaperPlane's packages' (its packages/retroarch, packages/libretro-*).",
+  "sources": {
+    "retroarch_assets": {
+      "repo": "https://github.com/libretro/retroarch-assets",
+      "tag": null,
+      "commit": "76cc6cf03507429c5a136cb50d83a14e05430fcd",
+      "archive": "retroarch-assets-76cc6cf03507429c5a136cb50d83a14e05430fcd.tar.gz",
+      "url": "https://codeload.github.com/libretro/retroarch-assets/tar.gz/76cc6cf03507429c5a136cb50d83a14e05430fcd",
+      "sha256": "f32626950ebd6ab4e709431e8ed7e9124d8c46ddb034fba53b6f760e7f2ea5f6",
+      "licence": "CC-BY-4.0 (COPYING) for the icons; fonts under their own licences (THIRD_PARTY.md). Only what RetroArch's on-screen widgets load is shipped (Ozone's two fonts, 15 XMB monochrome icons, three pkg/ fonts); not the sounds (CC BY-NC 3.0)"
+    },
+    "spleen": {
+      "repo": "https://github.com/fcambus/spleen",
+      "tag": null,
+      "commit": "5116f8eac7f65da2cfa169626ec43b5d041665fe",
+      "archive": "spleen-5116f8eac7f65da2cfa169626ec43b5d041665fe.tar.gz",
+      "url": "https://codeload.github.com/fcambus/spleen/tar.gz/5116f8eac7f65da2cfa169626ec43b5d041665fe",
+      "sha256": "df114c715a24586f777181e10ec7e76fb6a03744d42f6e0140ad6e5b40c896e9",
+      "licence": "BSD-2-Clause"
+    },
+    "ffmpeg": {
+      "repo": "https://ffmpeg.org",
+      "tag": "n8.0.1",
+      "commit": null,
+      "archive": "ffmpeg-8.0.1.tar.xz",
+      "url": "https://ffmpeg.org/releases/ffmpeg-8.0.1.tar.xz",
+      "sha256": "05ee0b03119b45c0bdb4df654b96802e909e0a752f72e4fe3794f487229e5a41",
+      "sha512_cross_check": "Alpine aports 3.23-stable community/ffmpeg/APKBUILD, same SHA-512",
+      "licence": "LGPL-2.1-or-later as configured (no --enable-gpl, no --enable-nonfree; configure says 'License: LGPL version 2.1 or later')"
+    },
+    "tinyalsa": {
+      "repo": "https://github.com/tinyalsa/tinyalsa",
+      "tag": "v2.0.0",
+      "commit": null,
+      "archive": "tinyalsa-2.0.0.tar.gz",
+      "url": "https://github.com/tinyalsa/tinyalsa/archive/v2.0.0.tar.gz",
+      "sha256": "573ae0b2d3480851c1d2a12503ead2beea27f92d44ed47b74b553ba947994ef1",
+      "sha512_cross_check": "Alpine aports main/tinyalsa/APKBUILD, same SHA-512",
+      "licence": "BSD-3-Clause (NOTICE)"
+    },
+    "qrcodegen": {
+      "repo": "https://github.com/nayuki/QR-Code-generator",
+      "tag": "v1.8.0",
+      "commit": "720f62bddb7226106071d4728c292cb1df519ceb",
+      "archive": "qrcodegen-720f62bddb7226106071d4728c292cb1df519ceb.tar.gz",
+      "url": "https://codeload.github.com/nayuki/QR-Code-generator/tar.gz/720f62bddb7226106071d4728c292cb1df519ceb",
+      "sha256": "d80795686f3e58448c7b76830bb5c40847b7eaae1996c28f0422a029b66c2bb0",
+      "licence": "MIT",
+      "vendored": {
+        "src/features/qrcodegen.c": "300eff07ee25baaa7578f20284411638154716379437391e7e689c0e6ce81403",
+        "src/features/qrcodegen.h": "e82df4bff37d18b5863b9e7486fe6bda1b6cda8c3b9ecebfec473907265cb589"
+      }
+    },
+    "noto_sans_sc_regular": {
+      "repo": "https://github.com/notofonts/noto-cjk",
+      "tag": "Sans2.004",
+      "commit": null,
+      "archive": "NotoSansSC-Regular.otf",
+      "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/Sans/SubsetOTF/SC/NotoSansSC-Regular.otf",
+      "sha256": "faa6c9df652116dde789d351359f3d7e5d2285a2b2a1f04a2d7244df706d5ea9",
+      "licence": "OFL-1.1, no Reserved Font Name (Copyright 2014-2021 Adobe; fonts/OFL-NotoSansSC.txt). Never shipped as it is: scripts/build_cjk.py makes the menu's 1-bit Chinese glyph file from it"
+    },
+    "noto_sans_sc_medium": {
+      "repo": "https://github.com/notofonts/noto-cjk",
+      "tag": "Sans2.004",
+      "commit": null,
+      "archive": "NotoSansSC-Medium.otf",
+      "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/Sans/SubsetOTF/SC/NotoSansSC-Medium.otf",
+      "sha256": "7633f5a016d4dd95e685a69633d818aabc4644c4b08e26bd35b1b30c45ed5dda",
+      "licence": "OFL-1.1, no Reserved Font Name (Copyright 2014-2021 Adobe; fonts/OFL-NotoSansSC.txt). Never shipped as it is: scripts/build_theme.py makes Art Book Next's Chinese glyph atlases from it"
+    },
+    "rounded_mplus": {
+      "repo": "http://jikasei.me/font/rounded-mplus/",
+      "tag": "20150529",
+      "commit": null,
+      "archive": "rounded-mplus-20150529.7z",
+      "url": "https://ftp.iij.ad.jp/pub/osdn.jp/users/8/8569/rounded-mplus-20150529.7z",
+      "sha256": "e746736c8ded99fe9a9dd72a241ec59435eaa282a18e7ac33a26dc0578c06ff7",
+      "licence": "M+ FONT LICENSE (Copyright 2002-2014 M+ FONTS PROJECT; fonts/LICENSE-RoundedMplus.txt): use, copy and distribute, with or without modification, without restriction. Never shipped as it is: scripts/build_fonts.py makes the menu's Rounded glyph file from its rounded-mplus-1m-medium.ttf"
+    },
+    "recursive_mono_casual": {
+      "repo": "https://github.com/arrowtype/recursive",
+      "tag": "v1.085",
+      "commit": null,
+      "archive": "RecursiveMonoCslSt-Med.ttf",
+      "url": "https://raw.githubusercontent.com/arrowtype/recursive/v1.085/fonts/ArrowType-Recursive-1.085/Recursive_Desktop/separate_statics/TTF/RecursiveMonoCslSt-Med.ttf",
+      "sha256": "8d092ffcb5cbc4842111401607f69bdccbaecc3c31fd4edf223eddac2b7fdf01",
+      "licence": "OFL-1.1 (Copyright 2020 The Recursive Project Authors; fonts/OFL-Recursive.txt). The release's own file at its tag (the release zip, 50 MB, holds the same). Never shipped as it is: scripts/build_fonts.py makes the menu's Recursive glyph file from it"
+    },
+    "ubuntu_font_family": {
+      "repo": "https://design.ubuntu.com/font",
+      "tag": "0.83",
+      "commit": null,
+      "archive": "ubuntu-font-family-0.83.zip",
+      "url": "https://assets.ubuntu.com/v1/0cef8205-ubuntu-font-family-0.83.zip",
+      "sha256": "61a2b342526fd552f19fef438bb9211a8212de19ad96e32a1209c039f1d68ecf",
+      "licence": "Ubuntu Font Licence 1.0 (Copyright 2010, 2011 Canonical Ltd.; fonts/LICENCE-UbuntuFont.txt). Never shipped as it is: scripts/build_fonts.py makes the glyph file Ubuntu Mono derivative PaperPlane from its UbuntuMono-B.ttf (the licence's name for a modified version)"
+    },
+    "departure_mono": {
+      "repo": "https://github.com/rektdeckard/departure-mono",
+      "tag": "v1.500",
+      "commit": null,
+      "archive": "DepartureMono-1.500.zip",
+      "url": "https://github.com/rektdeckard/departure-mono/releases/download/v1.500/DepartureMono-1.500.zip",
+      "sha256": "bf3e48059aeef4617ec585bdea81dcc3491c576b3e7a472f52faf40e09ee5c3a",
+      "licence": "OFL-1.1 (Copyright 2022-2024 Helena Zhang; fonts/OFL-DepartureMono.txt). Never shipped as it is: scripts/build_fonts.py makes the menu's Departure glyph file from its DepartureMono-Regular.otf"
+    },
+    "stb": {
+      "repo": "https://github.com/nothings/stb",
+      "tag": null,
+      "commit": "6b5799bae8a1fe3792691ef4b72ae26434c3e799",
+      "archive": "stb-6b5799bae8a1fe3792691ef4b72ae26434c3e799.tar.gz",
+      "url": "https://codeload.github.com/nothings/stb/tar.gz/6b5799bae8a1fe3792691ef4b72ae26434c3e799",
+      "sha256": "87e9ecd2d2e0cb8fa35bf5a93ea6ca3999595ea4f0a4738ed1aac0a34cbd4da9",
+      "licence": "MIT or public domain (LICENSE). stb_image.h 2.34 and stb_truetype.h 1.28 only, in the theme converter (tools/themec); stb_image.h's inflate in the menu (src/features/psp_disc.c)",
+      "vendored": {
+        "third_party/stb/stb_image.h": "dfc2aadda6295f67f677587773f25e5bf8c8ad427ed0db7c518525c91e72e020",
+        "third_party/stb/stb_truetype.h": "428cfe93520f2aed5e413a220b0db5bba5b17e2ebe5a64e4a8efa9eeeb67ec5f",
+        "third_party/stb/LICENSE": "eb36e45c704dd0b59730115523e089b051852625b4db0a6fe76c991900af20e7"
+      }
+    },
+    "lz4": {
+      "repo": "https://github.com/lz4/lz4",
+      "tag": "v1.10.0",
+      "commit": "ebb370ca83af193212df4dcbadcc5d87bc0de2f0",
+      "archive": "lz4-1.10.0.tar.gz",
+      "url": "https://codeload.github.com/lz4/lz4/tar.gz/refs/tags/v1.10.0",
+      "sha256": "537512904744b35e232912055ccf8ec66d768639ff3abe5788d90d792ec5f48b",
+      "licence": "BSD-2-Clause (lib/LICENSE). lib/lz4.c, lz4.h, lz4hc.c and lz4hc.h only, in the theme converter (tools/themec)",
+      "vendored": {
+        "third_party/lz4/lz4.c": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+        "third_party/lz4/lz4.h": "26b82efc53d1570f3b54eef02e9c4764c1ad374ff03cac04e2ced5ea4d4c552f",
+        "third_party/lz4/lz4hc.c": "126cafafdb91767e6e55238298a910903851b35b2cee27ce80ae2280469ee232",
+        "third_party/lz4/lz4hc.h": "e43824e8a9ba16f54100c4ccbccfa5782a858ca9ab83c48aac303fea3e76e21e",
+        "third_party/lz4/LICENSE": "8b58c446121a109ccf32edc094bba3010a3d85e4ee3702950db55e4d3e87736c"
+      }
+    },
+    "sharp_bilinear_simple_preset": {
+      "repo": "https://github.com/libretro/glsl-shaders",
+      "tag": null,
+      "commit": "69d34290a8bb300764b7fcf4171c820874c6e09a",
+      "archive": "sharp-bilinear-simple-69d34290a8bb300764b7fcf4171c820874c6e09a.glslp",
+      "url": "https://raw.githubusercontent.com/libretro/glsl-shaders/69d34290a8bb300764b7fcf4171c820874c6e09a/interpolation/sharp-bilinear-simple.glslp",
+      "sha256": "6b08c98557454eae4131d8169bba39b714f4a117aaeaf5314a93673d7e44fd30",
+      "licence": "public domain (the shader's header: \"License: Public domain\"); the preset is three settings lines",
+      "vendored": {
+        "frontend/shared/shaders/interpolation/sharp-bilinear-simple.glslp": "6b08c98557454eae4131d8169bba39b714f4a117aaeaf5314a93673d7e44fd30"
+      }
+    },
+    "sharp_bilinear_simple_shader": {
+      "repo": "https://github.com/libretro/glsl-shaders",
+      "tag": null,
+      "commit": "69d34290a8bb300764b7fcf4171c820874c6e09a",
+      "archive": "sharp-bilinear-simple-69d34290a8bb300764b7fcf4171c820874c6e09a.glsl",
+      "url": "https://raw.githubusercontent.com/libretro/glsl-shaders/69d34290a8bb300764b7fcf4171c820874c6e09a/interpolation/shaders/sharp-bilinear-simple.glsl",
+      "sha256": "2ef97991a77492d97b71cc359fcc26c6537c1bbb644fe61b1572d0bfc46038c9",
+      "licence": "public domain (its header: \"Author: rsn8887 (based on TheMaister) License: Public domain\")",
+      "vendored": {
+        "frontend/shared/shaders/interpolation/shaders/sharp-bilinear-simple.glsl": "2ef97991a77492d97b71cc359fcc26c6537c1bbb644fe61b1572d0bfc46038c9"
+      }
+    }
+  }
+}

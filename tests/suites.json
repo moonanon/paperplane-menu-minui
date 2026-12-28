@@ -1,0 +1,1088 @@
+{
+ "j": 24,
+ "inputs": {
+  "testmedia": {
+   "paths": [
+    "out/testmedia/clip-320x240.mp4",
+    "out/testmedia/clip-320x240-1s.mp4",
+    "out/testmedia/clip-green.mp4",
+    "out/testmedia/art-480x640.png",
+    "out/testmedia/art-blue.jpg",
+    "out/testmedia/art-text.png"
+   ],
+   "build": "sh tests/make_test_media.sh"
+  },
+  "rk3326-packages": {
+   "paths": [
+    "out/retroarch/retroarch",
+    "out/cores/flycastvl_libretro.so",
+    "out/cores/gpsp_libretro.so",
+    "out/cores/ppsspp_libretro.so",
+    "out/system-files/fbneo-system.tar",
+    "out/system-files/ppsspp-system.tar",
+    "out/standalone/ppsspp-standalone.tar"
+   ],
+   "build": "python3 -I scripts/stage_packages.py --platform rk3326"
+  },
+  "rk3326-ra-defaults": {
+   "paths": [
+    "out/retroarch/retroarch-defaults.cfg"
+   ],
+   "build": "CHIP=rk3326 sh scripts/make_ra_defaults.sh"
+  },
+  "h700-packages": {
+   "paths": [
+    "out/h700-retroarch/retroarch",
+    "out/h700-cores/flycastvl_libretro.so",
+    "out/h700-cores/gpsp_libretro.so",
+    "out/h700-cores/ppsspp_libretro.so",
+    "out/h700-system-files/fbneo-system.tar",
+    "out/h700-system-files/ppsspp-system.tar",
+    "out/h700-standalone/ppsspp-standalone.tar"
+   ],
+   "build": "python3 -I scripts/stage_packages.py --platform h700"
+  },
+  "h700-ra-defaults": {
+   "paths": [
+    "out/h700-retroarch/retroarch-defaults.cfg"
+   ],
+   "build": "CHIP=h700 sh scripts/make_ra_defaults.sh"
+  },
+  "rk3326-media": {
+   "paths": [
+    "out/device/pp-media"
+   ],
+   "build": "sh scripts/fetch_sources.sh && PLATFORM=rk3326 sh scripts/build_media.sh"
+  },
+  "h700-media": {
+   "paths": [
+    "out/device-h700/pp-media"
+   ],
+   "build": "sh scripts/fetch_sources.sh && PLATFORM=h700 sh scripts/build_media.sh"
+  },
+  "assets": {
+   "paths": [
+    "out/assets/ozone/regular.ttf"
+   ],
+   "build": "sh scripts/fetch_sources.sh && python3 -I scripts/stage_assets.py"
+  },
+  "rk3326-frontend": {
+   "paths": [
+    "out/device/pp-menu",
+    "out/frontend-rk3326/frontend.json"
+   ],
+   "build": "PLATFORM=rk3326 sh scripts/frontend.sh build quick (after rk3326-media and assets)"
+  },
+  "h700-frontends": {
+   "paths": [
+    "out/device-h700/pp-menu",
+    "out/frontend-h700/frontend.json",
+    "out/frontend-h700-rg34xx/frontend.json",
+    "out/frontend-h700-rg40xxh/frontend.json",
+    "out/frontend-h700-rg35xx-plus/frontend.json",
+    "out/frontend-h700-rg35xx-sp/frontend.json",
+    "out/frontend-h700-rg40xxv/frontend.json",
+    "out/frontend-h700-rgcubexx/frontend.json",
+    "out/frontend-h700-rg35xx-h/frontend.json",
+    "out/frontend-h700-rg35xx-pro/frontend.json",
+    "out/frontend-h700-rg34xx-sp/frontend.json",
+    "out/frontend-h700-rg28xx/frontend.json"
+   ],
+   "build": "PLATFORM=h700 sh scripts/frontend.sh build quick (after h700-media and assets), then for each of rg34xx rg40xxh rg35xx-plus rg35xx-sp rg40xxv rgcubexx rg35xx-h rg35xx-pro rg34xx-sp rg28xx: PLATFORM=h700 DEVICE=<it> sh scripts/frontend.sh build none"
+  },
+  "mesa": {
+   "paths": [
+    "$MESA_TARBALL",
+    "$GLVND_DIR/root",
+    "$GL_BUILD_DIR/root"
+   ],
+   "build": "PaperPlane's Mesa install and glvnd trees (its tools/build_mesa.sh and tools/fetch_debian_set.sh): set MESA_TARBALL, GLVND_DIR and GL_BUILD_DIR (README.md, \"Build\")"
+  },
+  "library-trees": {
+   "paths": [
+    "$GAMES_LIBS",
+    "$MESA_INSTALL",
+    "$GLVND_DIR/root"
+   ],
+   "build": "PaperPlane's library set and Mesa install trees: set GAMES_LIBS, MESA_INSTALL and GLVND_DIR (README.md, \"Build\")"
+  },
+  "font-sources": {
+   "paths": [
+    "out/src/NotoSansSC-Regular.otf",
+    "out/src/NotoSansSC-Medium.otf",
+    "out/src/rounded-mplus-20150529.7z",
+    "out/src/RecursiveMonoCslSt-Med.ttf",
+    "out/src/ubuntu-font-family-0.83.zip",
+    "out/src/DepartureMono-1.500.zip"
+   ],
+   "build": "sh scripts/fetch_sources.sh"
+  }
+ },
+ "outputs": [
+  "out/host",
+  "out/lang",
+  "out/host-h700",
+  "out/host-musl",
+  "out/shim",
+  "out/theme",
+  "out/theme-tmp",
+  "out/themec",
+  "out/theme-src",
+  "out/previews",
+  "out/frontend-files",
+  "out/layout",
+  "out/test-frames",
+  "out/tour-h700",
+  "out/fonts",
+  "out/cjk-tools",
+  "out/fonts-tools",
+  "out/stamps"
+ ],
+ "prepare": [
+  {
+   "name": "build-theme",
+   "argv": [
+    "python3",
+    "-I",
+    "tests/run_build_theme.py"
+   ],
+   "tier": "fast",
+   "limit": 600,
+   "uses": [
+    "font-sources"
+   ]
+  },
+  {
+   "name": "build-host",
+   "argv": [
+    "sh",
+    "-c",
+    "make host media-host scrape-host raproxy-host out/host/pp-scrape-nokey && make unit && make lang"
+   ],
+   "tier": "fast",
+   "limit": 600
+  },
+  {
+   "name": "build-host-h700",
+   "argv": [
+    "make",
+    "PLATFORM=h700",
+    "host",
+    "media-host"
+   ],
+   "tier": "fast",
+   "limit": 600
+  },
+  {
+   "name": "build-linux",
+   "argv": [
+    "sh",
+    "tests/run_tests_linux.sh",
+    "build"
+   ],
+   "tier": "full",
+   "limit": 1800,
+   "uses": [
+    "rk3326-media",
+    "testmedia"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "name": "test_menu",
+   "argv": [
+    "python3",
+    "-I",
+    "tests/test_menu.py"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "fast",
+   "unittest": true,
+   "shards": 10,
+   "split": "tests",
+   "exclude": [
+    "TestMedia.test_audio_logs_open_writes_probes_and_totals",
+    "TestMedia.test_audio_stop_fades_out",
+    "TestMedia.test_audio_loop_seam_fades",
+    "TestMedia.test_audio_running_dry_ramps_to_0_and_the_restart_fades_in",
+    "TestMedia.test_audio_pcm_that_never_plays_is_reported",
+    "TestMedia.test_audio_write_errors_recover",
+    "TestMedia.test_audio_given_up_clip_goes_on",
+    "TestShelf.test_launch_motions_run_after_the_game_is_spawned_and_never_delay_it",
+    "TestShelf.test_the_zoom_runs_its_length_holds_for_its_covers_and_gives_up_at_its_cap",
+    "TestShelf.test_the_cover_cross_fades_onto_the_growing_cart",
+    "TestShelf.test_with_the_home_cart_labelled_the_zoom_changes_nothing_on_it",
+    "TestShelf.test_a_side_cover_read_after_the_side_carts_screen_fades_in_after_the_landing",
+    "TestShelf.test_the_exit_mirrors_the_zoom"
+   ],
+   "layer": "behaviour",
+   "limit": 360,
+   "uses": [
+    "testmedia"
+   ]
+  },
+  {
+   "name": "test_menu_timing",
+   "argv": [
+    "python3",
+    "-I",
+    "tests/test_menu.py",
+    "TestMedia.test_audio_logs_open_writes_probes_and_totals",
+    "TestMedia.test_audio_stop_fades_out",
+    "TestMedia.test_audio_loop_seam_fades",
+    "TestMedia.test_audio_running_dry_ramps_to_0_and_the_restart_fades_in",
+    "TestMedia.test_audio_pcm_that_never_plays_is_reported",
+    "TestMedia.test_audio_write_errors_recover",
+    "TestMedia.test_audio_given_up_clip_goes_on",
+    "TestShelf.test_launch_motions_run_after_the_game_is_spawned_and_never_delay_it",
+    "TestShelf.test_the_zoom_runs_its_length_holds_for_its_covers_and_gives_up_at_its_cap",
+    "TestShelf.test_the_cover_cross_fades_onto_the_growing_cart",
+    "TestShelf.test_with_the_home_cart_labelled_the_zoom_changes_nothing_on_it",
+    "TestShelf.test_a_side_cover_read_after_the_side_carts_screen_fades_in_after_the_landing",
+    "TestShelf.test_the_exit_mirrors_the_zoom"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "full",
+   "unittest": true,
+   "alone": true,
+   "layer": "behaviour",
+   "limit": 240,
+   "uses": [
+    "testmedia"
+   ]
+  },
+  {
+   "name": "test_h700",
+   "argv": [
+    "python3",
+    "-I",
+    "tests/test_h700.py"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "fast",
+   "unittest": true,
+   "shards": 16,
+   "split": "tests",
+   "fast_shards": 12,
+   "layer": "behaviour",
+   "exclude": [
+    "TestVolumeRepeat",
+    "TestMediaHelperSound.test_stop_fades_out",
+    "TestMediaHelperSound.test_loop_seam_fades",
+    "TestMediaHelperSound.test_running_dry_ramps_to_0_and_the_restart_fades_in"
+   ],
+   "limit": 300,
+   "uses": [
+    "testmedia"
+   ]
+  },
+  {
+   "name": "test_h700_timing",
+   "argv": [
+    "python3",
+    "-I",
+    "tests/test_h700.py",
+    "TestVolumeRepeat",
+    "TestMediaHelperSound.test_stop_fades_out",
+    "TestMediaHelperSound.test_loop_seam_fades",
+    "TestMediaHelperSound.test_running_dry_ramps_to_0_and_the_restart_fades_in"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "full",
+   "unittest": true,
+   "alone": true,
+   "layer": "behaviour",
+   "limit": 120,
+   "uses": [
+    "testmedia"
+   ]
+  },
+  {
+   "name": "test_rk3326",
+   "argv": [
+    "python3",
+    "-I",
+    "tests/test_rk3326.py"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "fast",
+   "unittest": true,
+   "layer": "behaviour",
+   "limit": 120,
+   "uses": [
+    "rk3326-packages",
+    "testmedia"
+   ]
+  },
+  {
+   "name": "test_rk3326_ports",
+   "argv": [
+    "python3",
+    "-I",
+    "tests/test_rk3326_ports.py"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "fast",
+   "unittest": true,
+   "layer": "behaviour",
+   "limit": 120,
+   "uses": [
+    "testmedia"
+   ]
+  },
+  {
+   "name": "test_start_sh",
+   "argv": [
+    "python3",
+    "-I",
+    "tests/test_start_sh.py"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "fast",
+   "unittest": true,
+   "layer": "behaviour",
+   "limit": 120
+  },
+  {
+   "name": "test_h700_package",
+   "argv": [
+    "python3",
+    "-I",
+    "tests/test_h700_package.py"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "fast",
+   "unittest": true,
+   "lock": "frontend-h700",
+   "layer": "behaviour",
+   "limit": 180,
+   "uses": [
+    "h700-media",
+    "h700-packages",
+    "h700-ra-defaults",
+    "assets",
+    "h700-frontends",
+    "rk3326-frontend",
+    "library-trees"
+   ]
+  },
+  {
+   "name": "test_names_rename",
+   "argv": [
+    "python3",
+    "-I",
+    "tests/test_names_rename.py"
+   ],
+   "tier": "fast",
+   "unittest": true,
+   "layer": "behaviour",
+   "limit": 180
+  },
+  {
+   "name": "test_save_fetch",
+   "argv": [
+    "python3",
+    "-I",
+    "tests/test_save_fetch.py"
+   ],
+   "tier": "fast",
+   "unittest": true,
+   "shards": 3,
+   "split": "classes",
+   "layer": "behaviour",
+   "limit": 240
+  },
+  {
+   "name": "test_gamescard",
+   "argv": [
+    "python3",
+    "-I",
+    "tests/test_gamescard.py"
+   ],
+   "tier": "fast",
+   "unittest": true,
+   "layer": "behaviour",
+   "limit": 120
+  },
+  {
+   "name": "test_ports",
+   "argv": [
+    "python3",
+    "-I",
+    "tests/test_ports.py"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "fast",
+   "unittest": true,
+   "shards": 2,
+   "split": "classes",
+   "layer": "behaviour",
+   "limit": 120,
+   "uses": [
+    "testmedia"
+   ]
+  },
+  {
+   "name": "test_psp_standalone",
+   "argv": [
+    "python3",
+    "-I",
+    "tests/test_psp_standalone.py"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "fast",
+   "unittest": true,
+   "layer": "behaviour",
+   "limit": 180,
+   "uses": [
+    "testmedia"
+   ]
+  },
+  {
+   "name": "test_buildstamp",
+   "argv": [
+    "python3",
+    "-I",
+    "tests/test_buildstamp.py"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "fast",
+   "unittest": true,
+   "layer": "behaviour",
+   "limit": 120
+  },
+  {
+   "name": "test_themec",
+   "argv": [
+    "python3",
+    "-I",
+    "tests/test_themec.py"
+   ],
+   "tier": "fast",
+   "unittest": true,
+   "layer": "unit",
+   "limit": 180
+  },
+  {
+   "name": "test_raproxy",
+   "argv": [
+    "python3",
+    "-I",
+    "tests/test_raproxy.py"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "fast",
+   "unittest": true,
+   "layer": "behaviour",
+   "limit": 300
+  },
+  {
+   "name": "test_scrape",
+   "argv": [
+    "python3",
+    "-I",
+    "tests/test_scrape.py"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "fast",
+   "unittest": true,
+   "layer": "behaviour",
+   "limit": 300
+  },
+  {
+   "name": "test_theme_preview",
+   "argv": [
+    "python3",
+    "-I",
+    "tests/test_theme_preview.py"
+   ],
+   "tier": "fast",
+   "unittest": true,
+   "layer": "behaviour",
+   "limit": 300
+  },
+  {
+   "name": "test_theme_docs",
+   "argv": [
+    "python3",
+    "-I",
+    "tests/test_theme_docs.py"
+   ],
+   "tier": "fast",
+   "unittest": true,
+   "layer": "behaviour",
+   "limit": 300
+  },
+  {
+   "name": "test_theme_kit",
+   "argv": [
+    "python3",
+    "-I",
+    "tests/test_theme_kit.py"
+   ],
+   "tier": "fast",
+   "unittest": true,
+   "layer": "behaviour",
+   "limit": 300
+  },
+  {
+   "name": "test_media_cover",
+   "argv": [
+    "python3",
+    "-I",
+    "tests/test_media_cover.py"
+   ],
+   "tier": "fast",
+   "unittest": true,
+   "layer": "unit",
+   "limit": 120,
+   "uses": [
+    "testmedia"
+   ]
+  },
+  {
+   "name": "test_tz",
+   "argv": [
+    "python3",
+    "-I",
+    "tests/test_tz.py"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "fast",
+   "unittest": true,
+   "layer": "behaviour",
+   "limit": 120
+  },
+  {
+   "name": "test_suites",
+   "argv": [
+    "python3",
+    "-I",
+    "tests/test_suites.py"
+   ],
+   "tier": "fast",
+   "unittest": true,
+   "layer": "unit",
+   "limit": 60
+  },
+  {
+   "name": "test_wallclock",
+   "argv": [
+    "python3",
+    "-I",
+    "tests/test_wallclock.py"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "fast",
+   "unittest": true,
+   "layer": "unit",
+   "limit": 60
+  },
+  {
+   "name": "linux-menu.1",
+   "argv": [
+    "sh",
+    "tests/run_tests_linux.sh",
+    "menu",
+    "0",
+    "2"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}",
+    "PP_SUITE_TIMES": "{out}/times.json"
+   },
+   "tier": "full",
+   "layer": "behaviour",
+   "limit": 400,
+   "uses": [
+    "rk3326-media",
+    "testmedia"
+   ]
+  },
+  {
+   "name": "linux-menu.2",
+   "argv": [
+    "sh",
+    "tests/run_tests_linux.sh",
+    "menu",
+    "1",
+    "2"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}",
+    "PP_SUITE_TIMES": "{out}/times.json"
+   },
+   "tier": "full",
+   "layer": "behaviour",
+   "limit": 400,
+   "uses": [
+    "rk3326-media",
+    "testmedia"
+   ]
+  },
+  {
+   "name": "linux-device",
+   "argv": [
+    "sh",
+    "tests/run_tests_linux.sh",
+    "device"
+   ],
+   "tier": "full",
+   "layer": "behaviour",
+   "limit": 120,
+   "uses": [
+    "rk3326-media",
+    "testmedia"
+   ]
+  },
+  {
+   "name": "linux-checks",
+   "argv": [
+    "sh",
+    "tests/run_tests_linux.sh",
+    "checks"
+   ],
+   "tier": "fast",
+   "layer": "unit",
+   "limit": 180,
+   "uses": [
+    "rk3326-media",
+    "testmedia"
+   ]
+  },
+  {
+   "name": "linux-gamescard",
+   "argv": [
+    "sh",
+    "tests/run_tests_linux.sh",
+    "gamescard"
+   ],
+   "tier": "fast",
+   "layer": "behaviour",
+   "limit": 180,
+   "uses": [
+    "rk3326-media",
+    "testmedia"
+   ]
+  },
+  {
+   "name": "smoke-cores",
+   "argv": [
+    "sh",
+    "tests/run_smoke_cores.sh"
+   ],
+   "tier": "full",
+   "layer": "behaviour",
+   "limit": 240,
+   "needs": [
+    "rk3326-packages",
+    "mesa"
+   ]
+  },
+  {
+   "name": "core-names",
+   "argv": [
+    "sh",
+    "tests/run_core_names.sh"
+   ],
+   "tier": "full",
+   "layer": "behaviour",
+   "limit": 120,
+   "needs": [
+    "rk3326-packages",
+    "h700-packages",
+    "mesa"
+   ]
+  },
+  {
+   "name": "core-bios",
+   "argv": [
+    "sh",
+    "tests/run_core_bios.sh"
+   ],
+   "tier": "full",
+   "layer": "behaviour",
+   "limit": 120,
+   "needs": [
+    "rk3326-packages",
+    "h700-packages",
+    "mesa"
+   ]
+  },
+  {
+   "name": "smoke-ra-settings",
+   "argv": [
+    "sh",
+    "tests/run_smoke_retroarch_settings.sh"
+   ],
+   "tier": "full",
+   "layer": "behaviour",
+   "limit": 120,
+   "needs": [
+    "rk3326-packages",
+    "rk3326-ra-defaults",
+    "mesa"
+   ]
+  },
+  {
+   "name": "smoke-ra-resume-rk3326",
+   "argv": [
+    "sh",
+    "tests/run_smoke_retroarch_resume.sh",
+    "rk3326"
+   ],
+   "tier": "full",
+   "layer": "behaviour",
+   "limit": 120,
+   "needs": [
+    "rk3326-packages",
+    "mesa"
+   ],
+   "uses": [
+    "h700-packages"
+   ]
+  },
+  {
+   "name": "smoke-ra-resume-h700",
+   "argv": [
+    "sh",
+    "tests/run_smoke_retroarch_resume.sh",
+    "h700"
+   ],
+   "tier": "full",
+   "layer": "behaviour",
+   "limit": 120,
+   "needs": [
+    "h700-packages",
+    "mesa"
+   ],
+   "uses": [
+    "rk3326-packages"
+   ]
+  },
+  {
+   "name": "smoke-ra-pads-h700",
+   "argv": [
+    "sh",
+    "tests/run_smoke_retroarch_pads.sh",
+    "h700"
+   ],
+   "tier": "full",
+   "layer": "behaviour",
+   "limit": 150,
+   "needs": [
+    "h700-packages",
+    "mesa"
+   ],
+   "uses": [
+    "rk3326-packages"
+   ]
+  },
+  {
+   "name": "smoke-ra-pads-rk3326",
+   "argv": [
+    "sh",
+    "tests/run_smoke_retroarch_pads.sh",
+    "rk3326"
+   ],
+   "tier": "full",
+   "layer": "behaviour",
+   "limit": 150,
+   "needs": [
+    "rk3326-packages",
+    "mesa"
+   ],
+   "uses": [
+    "h700-packages"
+   ]
+  },
+  {
+   "name": "package",
+   "argv": [
+    "sh",
+    "-c",
+    "for f in out/frontend-rk3326 out/frontend-h700 out/frontend-h700-rg34xx out/frontend-h700-rg40xxh out/frontend-h700-rg35xx-plus out/frontend-h700-rg35xx-sp out/frontend-h700-rg40xxv out/frontend-h700-rgcubexx out/frontend-h700-rg35xx-h out/frontend-h700-rg35xx-pro out/frontend-h700-rg34xx-sp out/frontend-h700-rg28xx; do python3 -I tests/check_frontend.py --package $f || exit 1; done"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "full",
+   "lock": "frontend-h700",
+   "layer": "behaviour",
+   "limit": 120,
+   "needs": [
+    "rk3326-frontend",
+    "h700-frontends"
+   ]
+  },
+  {
+   "name": "layout_ref",
+   "argv": [
+    "sh",
+    "-c",
+    "nice -n 10 python3 -I tests/layout_tour.py --check all --jobs 6"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "full",
+   "layer": "golden",
+   "limit": 300,
+   "needs": [
+    "testmedia"
+   ]
+  },
+  {
+   "name": "layout_controls",
+   "argv": [
+    "sh",
+    "-c",
+    "nice -n 10 python3 -I tests/layout_compare.py --controls all --jobs 6"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "full",
+   "layer": "golden",
+   "limit": 600,
+   "needs": [
+    "testmedia"
+   ]
+  },
+  {
+   "name": "layout_untranslated",
+   "argv": [
+    "sh",
+    "-c",
+    "nice -n 10 python3 -I tests/run_untranslated.py all --jobs 8"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "full",
+   "layer": "golden",
+   "limit": 300,
+   "needs": [
+    "testmedia"
+   ]
+  },
+  {
+   "name": "layout_untranslated_zh",
+   "argv": [
+    "sh",
+    "-c",
+    "nice -n 10 python3 -I tests/run_untranslated.py all --lang zh --jobs 8"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "full",
+   "layer": "golden",
+   "limit": 300,
+   "needs": [
+    "testmedia"
+   ]
+  },
+  {
+   "name": "layout_sizes_1",
+   "argv": [
+    "sh",
+    "-c",
+    "nice -n 10 python3 -I tests/layout_tour.py --check sizes --part 1/6 --jobs 6"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "full",
+   "layer": "golden",
+   "limit": 300,
+   "needs": [
+    "testmedia"
+   ]
+  },
+  {
+   "name": "layout_sizes_2",
+   "argv": [
+    "sh",
+    "-c",
+    "nice -n 10 python3 -I tests/layout_tour.py --check sizes --part 2/6 --jobs 6"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "full",
+   "layer": "golden",
+   "limit": 300,
+   "needs": [
+    "testmedia"
+   ]
+  },
+  {
+   "name": "layout_sizes_3",
+   "argv": [
+    "sh",
+    "-c",
+    "nice -n 10 python3 -I tests/layout_tour.py --check sizes --part 3/6 --jobs 6"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "full",
+   "layer": "golden",
+   "limit": 300,
+   "needs": [
+    "testmedia"
+   ]
+  },
+  {
+   "name": "layout_sizes_4",
+   "argv": [
+    "sh",
+    "-c",
+    "nice -n 10 python3 -I tests/layout_tour.py --check sizes --part 4/6 --jobs 6"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "full",
+   "layer": "golden",
+   "limit": 300,
+   "needs": [
+    "testmedia"
+   ]
+  },
+  {
+   "name": "layout_turned_1",
+   "argv": [
+    "sh",
+    "-c",
+    "nice -n 10 python3 -I tests/layout_tour.py --check turned --part 1/2 --jobs 4"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "full",
+   "layer": "golden",
+   "limit": 300,
+   "needs": [
+    "testmedia"
+   ]
+  },
+  {
+   "name": "layout_turned_2",
+   "argv": [
+    "sh",
+    "-c",
+    "nice -n 10 python3 -I tests/layout_tour.py --check turned --part 2/2 --jobs 4"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "full",
+   "layer": "golden",
+   "limit": 300,
+   "needs": [
+    "testmedia"
+   ]
+  },
+  {
+   "name": "layout_sizes_5",
+   "argv": [
+    "sh",
+    "-c",
+    "nice -n 10 python3 -I tests/layout_tour.py --check sizes --part 5/6 --jobs 6"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "full",
+   "layer": "golden",
+   "limit": 300,
+   "needs": [
+    "testmedia"
+   ]
+  },
+  {
+   "name": "layout_sizes_6",
+   "argv": [
+    "sh",
+    "-c",
+    "nice -n 10 python3 -I tests/layout_tour.py --check sizes --part 6/6 --jobs 6"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "full",
+   "layer": "golden",
+   "limit": 300,
+   "needs": [
+    "testmedia"
+   ]
+  },
+  {
+   "name": "layout_cross_1",
+   "argv": [
+    "sh",
+    "-c",
+    "nice -n 10 python3 -I tests/layout_tour.py --check cross --part 1/2 --jobs 8"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "full",
+   "layer": "golden",
+   "limit": 300,
+   "needs": [
+    "testmedia"
+   ]
+  },
+  {
+   "name": "layout_cross_2",
+   "argv": [
+    "sh",
+    "-c",
+    "nice -n 10 python3 -I tests/layout_tour.py --check cross --part 2/2 --jobs 8"
+   ],
+   "env": {
+    "PAPERPLANE_BASE": "{base}"
+   },
+   "tier": "full",
+   "layer": "golden",
+   "limit": 300,
+   "needs": [
+    "testmedia"
+   ]
+  }
+ ]
+}

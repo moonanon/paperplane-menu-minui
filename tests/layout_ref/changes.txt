@@ -1,0 +1,5 @@
+# What the last change of the screens altered, against the revision before it: "<frame pattern>  <areas>" a line
+# (tests/layout_compare.py --old). The next change starts this list anew.
+
+# New screens: a game that doesn't start because its save from another system could not be copied
+save-copy-*.*  new

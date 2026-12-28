@@ -1,0 +1,259 @@
+# Pixel, for PaperPlane's Theme setting (theme format 2): after the EmulationStation theme Pixel Perfect by Jessika
+# Rocha (its light look), with PaperPlane's own background and Pixel Perfect's console icons (README.txt). Data only.
+# Our build's prep step (scripts/build_theme.py, themes/pixel/art.json) makes the banner for each screen size, the
+# speckle tile and the icons named here and puts them, with the fonts, beside a copy of this file.
+#
+# Format: "key = value" lines; [theme] holds every key, and the per-size keys as every size's default; [size WxH] holds
+# one screen size's keys ("like = WxH" first copies an earlier size's). Pixel art is never scaled by a fraction, so
+# every screen size has its own section, in pixels ("52px"). Colours rrggbb.
+
+[theme]
+format = 2
+theme.name = Pixel
+theme.version = 2
+theme.author = PaperPlane, after Jessika Rocha
+theme.licence = MIT AND OFL-1.1
+theme.licence_file = README.txt
+theme.credits.1 = Pixel Perfect by Jessika Rocha (MIT), https://github.com/jessikarochas/es-theme-pixel-perfect
+theme.credits.2 = Jersey 10 by Sarah Cadigan-Fried (OFL-1.1)
+theme.credits.3 = VT323 by Peter Hull (OFL-1.1)
+
+view.home = row@1
+view.games = shelf@1
+
+colour.background = f1e7d4
+colour.panel = e5d1ac
+colour.text = 1d1916
+colour.text_dim = 5e5446
+colour.line = 8d7f66
+colour.border = 1d1916
+colour.status = 1d1916
+colour.warning = 8f2f1f
+colour.charging = 186a2e
+colour.battery_low = b02f26
+colour.accent = 7a6250
+colour.selected_text = f7f3f0
+colour.title_line = 57392d
+colour.hint_key = 57392d
+
+# Fonts: title Jersey 10, text VT323, both drawn as pixels at whole multiples of their grid.
+font.body = departure
+face.title.file = fonts/Jersey10-Regular.ttf
+face.title.grid = 75/1400
+face.text.file = fonts/VT323-Regular.ttf
+face.text.grid = 40/1000
+font.title_bar.face = title
+font.title_bar.case = upper
+home.name.face = title
+home.name.case = upper
+home.count.face = text
+home.help.face = text
+home.status.face = text
+
+chrome.bars = none
+chrome.title_line = dotted
+chrome.title_line.px = 2
+chrome.row = notched
+chrome.border = 2
+
+# Under every screen but the home view: the page's speckles, as a tile.
+background.tile = art/speckles.png
+
+# The systems' icons; SG-1000, Arcade, Neo Geo, the Ataris and any other entry: the menu's own icon drawn in the
+# text's colour by the prep step.
+icon.GBA = art/icons/gba.png
+icon.GBC = art/icons/gbc.png
+icon.GB = art/icons/gb.png
+icon.SGB = art/icons/gb.png
+icon.NES = art/icons/nes.png
+icon.SNES = art/icons/snes.png
+icon.N64 = art/icons/n64.png
+icon.MD = art/icons/megadrive.png
+icon.SMS = art/icons/mastersystem.png
+icon.GG = art/icons/gamegear.png
+icon.SG1000 = art/icons/sg1000.png
+icon.SEGACD = art/icons/segacd.png
+icon.32X = art/icons/sega32x.png
+icon.DC = art/icons/dreamcast.png
+icon.PS = art/icons/psx.png
+icon.PSP = art/icons/psp.png
+icon.PCE = art/icons/pcengine.png
+icon.ARCADE = art/icons/arcade.png
+icon.NEOGEO = art/icons/neogeo.png
+icon.NGP = art/icons/ngp.png
+icon.NGPC = art/icons/ngpc.png
+icon.WSC = art/icons/wonderswancolor.png
+icon.WS = art/icons/wonderswancolor.png
+icon.SUPA = art/icons/supervision.png
+icon.A2600 = art/icons/atari2600.png
+icon.LYNX = art/icons/atarilynx.png
+icon.PKM = art/icons/pokemini.png
+icon.PICO8 = art/icons/pico8.png
+icon.PORTS = art/icons/ports.png
+icon._settings = art/icons/tools.png
+icon._default = art/icons/default.png
+
+# Game lists: the Shelf with each game's box art, no frames. Every box keeps its shape in a square box (tall boxes as
+# tall as it, wide ones as wide), outlined in the border's colour, standing on the shelf. A game without box art: a
+# card in the panel's colour with its name, in its system's usual box shape; a folder a wide card. The side boxes at
+# full strength: faded, the speckles would show through them.
+shelf.cover.fit = natural
+shelf.cover.max_aspect = 1
+shelf.cover.border = 2
+shelf.side.scale = 0.7
+shelf.side.opacity = 1
+shelf.ledge = none
+shelf.marker = bar
+shelf.label.name = on
+frame.NES.shape = 5:7
+frame.MD.shape = 5:7
+frame.SMS.shape = 5:7
+frame.GG.shape = 5:7
+frame.SG1000.shape = 5:7
+frame.32X.shape = 5:7
+frame.SEGACD.shape = 5:7
+frame.ARCADE.shape = 5:7
+frame.NEOGEO.shape = 5:7
+frame.A2600.shape = 5:7
+frame.PSP.shape = 4:7
+frame.SNES.shape = 7:5
+frame.N64.shape = 7:5
+frame._folder.shape = 4:3
+# The game's place ("5/11") at the bottom right above the button help, in text_dim: the boxes take its line.
+# Per size, shelf.y sets the row a little above the centred square: wide boxes stand on its floor and would sit low.
+games.place.pos = 0.985 1
+games.place.origin = 1 1
+games.place.area = content
+games.place.colour = text_dim
+
+# The move: the row slides a step, the old selected icon shrinks and the new one grows, the name and count cross-fade.
+move.kind = slide
+move.ms = 220
+move.ease = cubic-out
+move.pile = 3
+fade_in_ms = 150
+
+# No bars: the text sits on the banner. The clock first in the status, then the icons, then the battery's percentage;
+# the status's right edge on its pos, the help's bottom left.
+home.name.shadow = off
+home.status.clock = joined
+home.status.icons = before
+home.status.origin = 1 0.5
+home.help.origin = 0 1
+
+# The theme's own design: its banner's art pixels 2 screen pixels (the dinosaurs' 3), the name and count in the speech
+# bubble.
+[size 640x480]
+home.background.picture = art/home-640x480.png
+font.title_bar.size = 37px
+home.name.font_size = 37px
+home.name.font_size_large = 37px
+home.count.font_size = 25px
+home.count.font_size_large = 30px
+home.help.font_size = 25px
+home.help.font_size_large = 30px
+home.status.font_size = 25px
+home.status.font_size_large = 30px
+home.name.pos = 52px 178px
+home.name.size = 540px
+home.count.pos = 52px 218px
+home.row.x = 144px
+home.row.y = 352px
+home.row.step = 177px
+home.icon.size = 126px
+home.icon.size_selected = 176px
+home.status.pos = 628px 18px
+home.status.gap = 10px
+home.help.pos = 12px 472px
+home.help.margin = 12px
+shelf.cover.h = 264px
+shelf.gap = 16px
+shelf.y = 76px
+
+# 3:2: the same heights; the bubble as wide as the screen, the dinosaurs in the middle.
+[size 720x480]
+like = 640x480
+home.background.picture = art/home-720x480.png
+home.name.size = 620px
+home.status.pos = 708px 18px
+
+# 16:9 at 480 lines: as 3:2, wider.
+[size 854x480]
+like = 640x480
+home.background.picture = art/home-854x480.png
+home.name.size = 754px
+home.status.pos = 842px 18px
+
+# The A10 Mini V4: the banner as at 640x480, 30 px down; the icons a step larger.
+[size 720x540]
+like = 720x480
+home.background.picture = art/home-720x540.png
+home.name.pos = 52px 208px
+home.count.pos = 52px 248px
+home.row.x = 162px
+home.row.y = 404px
+home.row.step = 199px
+home.icon.size = 140px
+home.icon.size_selected = 196px
+home.help.pos = 12px 532px
+shelf.cover.h = 316px
+shelf.gap = 18px
+shelf.y = 76px
+
+# 1:1 (RG CubeXX): the banner as at 640x480, 110 px down; the icons larger, lower.
+[size 720x720]
+like = 720x480
+home.background.picture = art/home-720x720.png
+home.name.pos = 52px 288px
+home.count.pos = 52px 328px
+home.row.x = 150px
+home.row.y = 530px
+home.row.step = 205px
+home.icon.size = 150px
+home.icon.size_selected = 210px
+home.help.pos = 12px 708px
+shelf.cover.h = 368px
+shelf.gap = 18px
+shelf.y = 136px
+
+# 960x720: the 640x480 design at 1.5 times (the banner's art pixels 3 screen pixels, the dinosaurs' 4); the title font
+# at three times its grid.
+[size 960x720]
+home.background.picture = art/home-960x720.png
+font.title_bar.size = 56px
+home.name.font_size = 56px
+home.name.font_size_large = 56px
+home.count.font_size = 37px
+home.count.font_size_large = 40px
+home.help.font_size = 37px
+home.help.font_size_large = 46px
+home.status.font_size = 37px
+home.status.font_size_large = 46px
+home.name.pos = 78px 267px
+home.name.size = 810px
+home.count.pos = 78px 327px
+home.row.x = 216px
+home.row.y = 528px
+home.row.step = 266px
+home.icon.size = 189px
+home.icon.size_selected = 264px
+home.status.pos = 942px 27px
+home.status.gap = 15px
+home.help.pos = 18px 708px
+home.help.margin = 18px
+shelf.cover.h = 396px
+shelf.gap = 24px
+shelf.y = 120px
+
+# 1024x768: as 960x720, the bubble as wide as the screen and everything 24 px down.
+[size 1024x768]
+like = 960x720
+home.background.picture = art/home-1024x768.png
+home.name.pos = 78px 291px
+home.name.size = 874px
+home.count.pos = 78px 351px
+home.row.y = 564px
+home.status.pos = 1006px 27px
+home.help.pos = 18px 756px
+shelf.cover.h = 420px
+shelf.y = 131px

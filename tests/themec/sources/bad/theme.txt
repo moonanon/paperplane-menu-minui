@@ -1,0 +1,47 @@
+# Lines the converter does not take: each a warning, the theme still built with defaults.
+format = 2
+theme.author = PaperPlane tests
+theme.licence = MIT
+this line has no equals sign
+[size 72Ox480]
+colour.text = 000000
+[theme]
+colour.background = 12345
+colour.text = e8eaed
+no.such.key = 1
+colour.mauve = 123456
+view.home = carousel@2
+view.games = shelf@2
+font.body = comic
+face.Big.file = fonts/x.ttf
+face.gone.file = fonts/missing.ttf
+home.name.face = gone
+home.name.font_size = 30px
+home.help.face = nothere
+chrome.border = 9
+move.ms = fast
+background.picture = ../outside.png
+background.tile = art/missing.png
+icon.NOPE = art/icon.png
+icon.GBA = art/not-a-picture.png
+home.help.bar = 2
+home.clock.x = 0.1
+font.home_status.size = 20px
+shelf.position = off
+games.place.z = 1
+games.name.rotation = 90
+home.info.origin = 0.5 0
+games.place.font_size = 20px
+games.place.pos = 0.5
+games.name.visible = off
+games.name.pos = 10px 20px
+games.name.size = 9 9
+games.name.origin = 2 0
+games.clock.colour = mauve
+games.clock.visible = maybe
+colour.text = e8eaed
+[size 640x480]
+colour.panel = 222222
+background.picture = art/not-a-picture.png
+like = 999x999
+font.title_bar.size = big

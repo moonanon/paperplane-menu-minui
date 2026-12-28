@@ -1,0 +1,14 @@
+{
+ "comment": "The menu's Chinese glyph file (scripts/build_cjk.py, format src/core/cjk.h): its inputs and its output, SHA-256. lang/zh.po's characters are an input too: a translation with a character new to the catalogue changes the output. OFL-1.1 (fonts/OFL-NotoSansSC.txt). make_frontend.py packs only an output that matches.",
+ "tools": {
+  "freetype": "2.14.3"
+ },
+ "inputs": {
+  "NotoSansSC-Regular.otf": "faa6c9df652116dde789d351359f3d7e5d2285a2b2a1f04a2d7244df706d5ea9",
+  "fonts/cjk-tgh-3500.txt": "cf81fbfaf2b8e98bc16f90cbb3816f7a7a1e03818b6c98c01e7811c1ffc6e755"
+ },
+ "glyphs": 7100,
+ "catalogue_glyphs": 521,
+ "bytes": 1874672,
+ "output": "6a8819bdcf2338a96de628dabfed6e39c8bb8cd12e39acf06b2a45e4cd224b4a"
+}
