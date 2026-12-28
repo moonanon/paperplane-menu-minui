@@ -4,7 +4,7 @@ A fork of [PaperPlane's menu](https://github.com/PaperPlaneOS/paperplane-menu) w
 [MinUI](https://github.com/shauninman/MinUI): black screen, bold white names, one white pill, and nothing else. It runs on
 PaperPlane v0.2.0, and is made for the Anbernic RG40XX V.
 
-**[How to install it](minui/README.md#install)**: unzip onto the card, run one thing on the device, restart.
+**[Install](#install)** · **[What changed](#what-changed)** · **[Build it yourself](#build-it-yourself)**
 
 | | |
 | --- | --- |
@@ -18,6 +18,35 @@ The pictures are the menu itself, drawn on a PC with made-up games and networks.
 A name too long for its row scrolls while selected:
 
 ![A long name scrolling](minui/screenshots/scrolling.gif)
+
+## What it runs on
+
+Made for the Anbernic **RG40XX V** on PaperPlane **v0.2.0**. The look is drawn for 640x480 screens; at other sizes the menu
+falls back to the theme alone. Other 640x480 devices with the same H700 chip may work, but I haven't tried them.
+
+## Install
+
+1. Download `minui-style.zip` from the [releases page](https://github.com/moonanon/paperplane-menu-minui/releases) and unzip
+   it onto the card your games are on, so its `Roms` folder joins the one already there.
+2. On the device, open **Ports** and run **Install MinUI Style**. It takes a few seconds and shows nothing while it works;
+   if it can't install, PaperPlane shows an error.
+3. Restart, then choose **Settings > Appearance > Theme > MinUI Style**.
+
+**To go back**, run **Remove MinUI Style** from Ports and restart.
+
+**Before updating PaperPlane**, run Remove MinUI Style: this menu is built from v0.2.0 and may not suit a newer version.
+
+<details>
+<summary>What the installer does, and if something goes wrong</summary>
+
+It copies the menu to `PaperPlane/dev/pp-menu` and the theme to `PaperPlane/themes/minui-style` on the system card, and adds
+`pp_dev=1`, PaperPlane's own switch for running a menu from the card, to `/boot/extlinux/extlinux.conf`. The untouched file
+is kept beside it as `extlinux.conf.orig`. It refuses to run on another chip or another PaperPlane version.
+
+What it printed is in `PaperPlane/logs/ports`. If the menu crashes three times in a row, PaperPlane shows its text menu.
+Deleting `PaperPlane/dev/pp-menu` from the card on a computer also brings the normal menu back.
+
+</details>
 
 ## What changed
 
@@ -45,8 +74,28 @@ In the code: nearly all of the look is in [`src/core/mui.inc`](src/core/mui.inc)
 `chrome.c` and `layout.c`; the names are in `systems.c`. The look is drawn only while the MinUI Style theme is chosen, on a
 640x480 screen; the names change in every theme.
 
-This is an unofficial fork, not affiliated with PaperPlane or MinUI. No MinUI code or artwork is included. Licences:
-[minui/README.md](minui/README.md#licences).
+## Build it yourself
+
+You need git, a C compiler, and Docker or Podman. On a PC you also need arm64 emulation (`qemu-user-static`).
+
+```sh
+sh minui/build.sh     # writes out/device-h700/pp-menu
+sh minui/package.sh   # writes out/minui-style.zip
+```
+
+## Known issues
+
+- Text size does nothing in this theme.
+- Names in Japanese, Chinese or Korean use PaperPlane's own font, as BPreplay has no such characters.
+
+## Licences
+
+The code is GPL-3.0-or-later, as PaperPlane's menu is ([LICENSE](LICENSE)); the theme file is CC0. PaperPlane's
+menu belongs to its authors. BPreplay Bold is by Magenta and George Triantafyllakos, under the SIL Open Font License
+([OFL-BPreplay.txt](minui/font/OFL-BPreplay.txt)).
+
+The look is Shaun Inman's MinUI's. No MinUI code or artwork is included; the icons here are drawn from scratch. This is an unofficial
+project, not affiliated with PaperPlane or MinUI.
 
 ---
 
