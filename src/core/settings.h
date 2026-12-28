@@ -14,6 +14,7 @@ enum pp_clock { CLOCK_24 = 0, CLOCK_12 = 1, CLOCK_OFF = 2 };
  * of packs on the image (PP_THEMES_DIR). */
 #define PP_THEME_ID_MAX 32
 #define PP_THEME_HANGAR_LIST "hangar-list"
+#define PP_THEME_MUI "minui-style" /* the MinUI look (mui.inc), a community theme */
 #define PP_THEME_HANGAR_GRID "hangar-grid"
 /* Settings > PSP emulator: "Standalone" (PPSSPP's own program, src/features/psp_sa.h; the default) or "RetroArch"
  * (PPSSPP's libretro core). An image without the program hides the row and runs PSP games in RetroArch. */
@@ -166,6 +167,8 @@ int pp_theme_id_ok(const char *id);
 int pp_theme_is_builtin(const char *id);
 /* 1 for Hangar - List and Hangar - Grid (built in, no pack). */
 int pp_theme_is_hangar(const char *id);
+/* 1 for the MinUI look's theme: Background and Accent colour then say "Default" for the theme's own. */
+int pp_theme_is_mui(const char *id);
 /* The theme's name as Settings shows it: a built-in theme's ("Hangar - List"; Pixel's translated, a working name), in
  * this one place and, where translated, in the catalogues; a community theme's theme.name (themes_dir.h pp_tdir_name);
  * "" for an id the menu does not know. */

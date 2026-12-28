@@ -225,6 +225,20 @@ void test_roles_resolve(void)
 	pp_roles_resolve(&t, PP_BG_WHITE, 4, &out);
 	CHECK_EQ(out.background, 0xFFFFFFu); CHECK_EQ(out.accent, pp_accents[4].colour);
 	CHECK_EQ(out.hint_key, pp_hint_key(pp_accents[4].colour, 0xFFFFFFu, pp_palettes[PP_BG_WHITE].r.panel));
+	/* A theme with a white selected row and black text on it: with the accent left at Theme, the row and its text read
+	 * on every palette. A dark one keeps the white row, a light one gets a row in its text's colour. */
+	struct pp_roles w = t;
+	w.background = w.selected_text = 0x000000u;
+	w.text = w.accent = w.selected_row = w.title_line = 0xFFFFFFu;
+	for (int b = 0; b < PP_BG_COUNT; b++) {
+		const struct pp_roles *p = &pp_palettes[b].r;
+		pp_roles_resolve(&w, b, PP_SET_THEME, &out);
+		CHECK(pp_contrast(out.selected_text, out.selected_row) >= 4.5);
+		CHECK(pp_contrast(out.selected_row, out.background) >= 4.5);
+		CHECK(pp_contrast(out.accent, out.background) >= 4.5);
+		CHECK_EQ(out.selected_row, pp_dark(p->background) ? 0xFFFFFFu : p->text);
+		CHECK_EQ(out.selected_text, pp_dark(p->background) ? 0x000000u : 0xFFFFFFu);
+	}
 	/* Out of range: the default palette and preset. */
 	pp_roles_resolve(&t, PP_BG_COUNT, -7, &out);
 	CHECK_EQ(out.background, pp_palettes[PP_BG_DEFAULT].r.background);

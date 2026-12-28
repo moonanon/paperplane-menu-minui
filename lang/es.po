@@ -178,6 +178,10 @@ msgid "Tap to power"
 msgstr "Encender con un toque"
 
 #: src/core/settings.c
+msgid "Default"
+msgstr "Predeterminado"
+
+#: src/core/settings.c
 msgid "Theme"
 msgstr "Tema"
 

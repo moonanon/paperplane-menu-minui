@@ -178,6 +178,10 @@ msgid "Tap to power"
 msgstr "轻触开机"
 
 #: src/core/settings.c
+msgid "Default"
+msgstr "默认"
+
+#: src/core/settings.c
 msgid "Theme"
 msgstr "主题"
 

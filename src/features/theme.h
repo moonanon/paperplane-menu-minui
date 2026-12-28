@@ -112,7 +112,8 @@ void pp_roles_derive(struct pp_roles *r, unsigned given);
 
 /* The roles in force: base roles from the theme (background PP_SET_THEME) or the palette, the accent family from the
  * theme (accent PP_SET_THEME) or the preset. A preset sets accent, selected_row and title_line to its colour and
- * selected_text to white. hint_key: the theme's while both are the theme's, else pp_hint_key of the accent in force
+ * selected_text to white. A palette with the theme's accent, where white does not read on the theme's selected row
+ * (a white one): accent roles too near the background take the text's colour, selected_text is black or white. hint_key: the theme's while both are the theme's, else pp_hint_key of the accent in force
  * on the background and panel in force. An index out of range counts as the default palette or preset. */
 void pp_roles_resolve(const struct pp_roles *theme, int background, int accent, struct pp_roles *out);
 

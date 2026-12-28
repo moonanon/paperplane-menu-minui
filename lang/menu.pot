@@ -237,6 +237,10 @@ msgid "Tap to power"
 msgstr ""
 
 #: src/core/settings.c
+msgid "Default"
+msgstr ""
+
+#: src/core/settings.c
 #, c-format
 msgid "%d s"
 msgstr ""

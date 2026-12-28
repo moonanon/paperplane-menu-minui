@@ -155,6 +155,14 @@ void pp_roles_resolve(const struct pp_roles *theme, int background, int accent, 
 		r.accent = r.selected_row = r.title_line = c;
 		r.selected_text = 0xFFFFFFu;
 	}
+	if (background != PP_SET_THEME && accent == PP_SET_THEME && pp_contrast(r.selected_text, r.selected_row) < 3) {
+		/* The palette's white selected text on a theme's own light row: the row takes the text's colour where it
+		 * would not stand off the new background, and its text whichever of black and white reads on it. */
+		if (pp_contrast(r.accent, r.background) < 3) r.accent = r.text;
+		if (pp_contrast(r.title_line, r.background) < 3) r.title_line = r.text;
+		if (pp_contrast(r.selected_row, r.background) < 3) r.selected_row = r.text;
+		r.selected_text = pp_contrast(0x000000u, r.selected_row) > pp_contrast(0xFFFFFFu, r.selected_row) ? 0x000000u : 0xFFFFFFu;
+	}
 	if (background != PP_SET_THEME || accent != PP_SET_THEME) r.hint_key = pp_hint_key(r.accent, r.background, r.panel);
 	*out = r;
 }

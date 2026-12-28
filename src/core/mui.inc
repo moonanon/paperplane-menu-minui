@@ -19,7 +19,7 @@ static void mui_fonts(void)
 /* The theme with this look is in force, on the screen size it is drawn for. */
 static int mui_theme(void)
 {
-	return pp_screen.w == 640 && pp_screen.h == 480 && ui.set && ui.theme_known && !g_on_tv && !strcmp(theme_id(), "minui-style");
+	return pp_screen.w == 640 && pp_screen.h == 480 && ui.set && ui.theme_known && !g_on_tv && pp_theme_is_mui(theme_id());
 }
 
 /* The screen draw_screen is about to draw is one of those lists. */

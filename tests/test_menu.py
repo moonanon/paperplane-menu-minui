@@ -12529,6 +12529,17 @@ class TestCommunityThemes(Base):
     # community theme.
     THEME_ROW = "waitall\nwaitbattery\npress START\npress R1\n"
 
+    def test_the_minui_look_hides_the_rows_that_do_nothing_in_it(self):
+        """MinUI Style on a 640x480 screen: no Font and no preview rows in Appearance; on another size, where the menu has
+        its own look, every row."""
+        shutil.copytree(os.path.join(ROOT, "minui", "theme", "minui-style"), os.path.join(self.themes, "minui-style"))
+        settings_file(self.games, "theme=minui-style\n")
+        for size, gone in (("640x480", {"font", "game-video", "game-video-audio"}), ("720x540", set())):
+            r = self.go("waitall\npress START\nwaitlog host settings_rows\nquit\n", env={"PP_FAKE_SIZE": size})
+            rows = settings_rows(r.stdout)
+            self.assertEqual({"font", "game-video", "game-video-audio"} - set(rows), gone)
+            self.assertLessEqual({"theme", "background", "accent", "text-size", "menu-controls"}, set(rows))
+
     def test_a_community_theme_is_listed_built_and_drawn(self):
         self.add("mint")
         settings_file(self.games, "theme=hangar-list\n")

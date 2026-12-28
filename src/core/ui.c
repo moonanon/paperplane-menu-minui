@@ -790,6 +790,7 @@ _Static_assert(sizeof ui.tab_sel / sizeof ui.tab_sel[0] == TAB_COUNT, "a selecte
  * Ports (ports.h) and Wi-Fi (it downloads; without Wi-Fi PortMaster is copied from a computer) while
  * Roms/ports/PortMaster.sh is missing (looked at when Settings opens). The rest: everywhere. */
 static int flip_offered(void);
+static int mui_theme(void);
 static int row_shown(int kind)
 {
 	switch (kind) {
@@ -815,8 +816,8 @@ static int row_shown(int kind)
 		return pp_psp_sa_available();
 	case SET_TAP_TO_POWER:
 		return pp_power_hold_available();
-	case SET_GAME_VIDEO: case SET_GAME_VIDEO_AUDIO:
-		return 1;
+	case SET_FONT: case SET_GAME_VIDEO: case SET_GAME_VIDEO_AUDIO: /* the MinUI look has its own font and no previews */
+		return !mui_theme();
 	case SET_GAME_LIST: /* a theme with Flip, its pack read (flip.h) */
 		return flip_offered();
 	case ROW_FILES:

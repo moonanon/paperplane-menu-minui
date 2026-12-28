@@ -267,6 +267,10 @@ void test_settings_view_accent(void)
 	CHECK_EQ(s.theme_roles_ok, 0);
 	CHECK_EQ(s.theme_font, -1);
 	CHECK_EQ(pp_settings_body_font(&s), PP_FONT_UBUNTU); /* Hangar's Theme values: Charcoal, Green and Ubuntu */
+	/* The theme's own background and accent: "Theme", "Default" in the MinUI look. */
+	pp_setting_value(&s, SET_ACCENT, v, sizeof v); CHECK_STR(v, "Theme");
+	pp_setting_value(&s, SET_BACKGROUND, v, sizeof v); CHECK_STR(v, "Theme");
+	CHECK(pp_theme_is_mui("minui-style") && !pp_theme_is_mui("hangar-list"));
 	/* A settings file without the theme's lines, word for word: everything kept, the theme's at their defaults. */
 	const char *older = "volume=9\nbrightness=7\nscreen_off_s=120\nsleep_after_s=300\nsleep_poweroff_s=3600\n"
 	                    "power_button=off\nclock=12\ntime_zone=Asia/Kolkata\ngame_video=off\ngame_video_audio=on\n";

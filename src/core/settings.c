@@ -375,6 +375,11 @@ const char *pp_setting_label(enum pp_setting_id id)
 	return id < SET_COUNT ? pp_tr(labels[id]) : "";
 }
 
+int pp_theme_is_mui(const char *id) { return !strcmp(id, PP_THEME_MUI); }
+
+/* Background's and Accent colour's value when they are the theme's own. */
+static const char *own_word(const struct pp_settings *s) { return pp_theme_is_mui(pp_theme_shown(s)) ? T("Default") : T("Theme"); }
+
 int pp_theme_is_builtin(const char *id) { return builtin(id) >= 0; }
 
 int pp_theme_is_hangar(const char *id)
@@ -542,7 +547,7 @@ void pp_setting_value(const struct pp_settings *s, enum pp_setting_id id, char *
 		break;
 	}
 	case SET_BACKGROUND:
-		snprintf(out, len, "%s", s->background >= 0 && s->background < PP_BG_COUNT ? pp_tr(pp_palettes[s->background].name) : T("Theme"));
+		snprintf(out, len, "%s", s->background >= 0 && s->background < PP_BG_COUNT ? pp_tr(pp_palettes[s->background].name) : own_word(s));
 		break;
 	case SET_FONT: /* the fonts' own names, not translated; Classic is */
 		snprintf(out, len, "%s", s->font > PP_FONT_CLASSIC && s->font < PP_FONT_COUNT ? pp_font_infos[s->font].name
@@ -550,7 +555,7 @@ void pp_setting_value(const struct pp_settings *s, enum pp_setting_id id, char *
 		                                                                             : T("Theme"));
 		break;
 	case SET_ACCENT:
-		snprintf(out, len, "%s", s->accent >= 0 && s->accent < PP_ACCENT_COUNT ? pp_tr(pp_accents[s->accent].name) : T("Theme"));
+		snprintf(out, len, "%s", s->accent >= 0 && s->accent < PP_ACCENT_COUNT ? pp_tr(pp_accents[s->accent].name) : own_word(s));
 		break;
 	case SET_LANGUAGE: snprintf(out, len, "%s", pp_langs[s->language >= 0 && s->language < PP_LANG_COUNT ? s->language : 0].name); break;
 	case SET_TIME_ZONE: {
