@@ -1,10 +1,11 @@
 # PaperPlane menu, MinUI style
 
 A fork of [PaperPlane's menu](https://github.com/PaperPlaneOS/paperplane-menu) with the look of
-[MinUI](https://github.com/shauninman/MinUI): black screen, bold white names, one white pill, and nothing else. It runs on
-PaperPlane v0.2.0, and is made for the Anbernic RG40XX V.
+[MinUI](https://github.com/shauninman/MinUI), and some of its philosophy: black screen, bold white names, one white pill,
+and nothing else. It is less a theme than a simpler presentation layer on top of PaperPlaneOS. It runs on PaperPlane v0.2.0,
+and is made for the Anbernic RG40XX V.
 
-**[Install](#install)** · **[What changed](#what-changed)** · **[Build it yourself](#build-it-yourself)**
+**[Install](#install)** · **[Less on the screen](#less-on-the-screen)** · **[What changed](#what-changed)** · **[Build it yourself](#build-it-yourself)**
 
 | | |
 | --- | --- |
@@ -59,16 +60,29 @@ Deleting `PaperPlane/dev/pp-menu` from the card on a computer also brings the no
 
 </details>
 
+## Less on the screen
+
+A theme changes how the menu looks. This also changes how much of it there is:
+
+- **Lists are only names.** Box art, video previews, ratings, years and descriptions are not drawn, even if you have them.
+- **Names are plain.** SNES, Genesis, PlayStation: [the full list](#what-changed) is below.
+- **Settings that do nothing here are hidden:** Font, Text size and the two for preview videos.
+
+Everything underneath is still PaperPlane: the emulators, saves, Wi-Fi, Bluetooth, Ports and the rest of Settings. Your box
+art and videos stay on the card, and choosing another theme brings them and the hidden settings back.
+
+Pictures still show in two places, where they are the point: Recent games shows where you left each game, and the
+screensaver plays your game videos if you have any (**Settings > General > Screensaver delay** turns it off).
+
 ## What changed
 
 - MinUI's font (BPreplay Bold), and a pill that fits the selected name.
-- Six big rows a page, with no title bar and no box art. A name too long for its row scrolls while selected.
+- Six big rows a page, with no title bar. A name too long for its row scrolls while selected.
 - Clock, Bluetooth, Wi-Fi and battery in one dark pill; button hints in pills at the bottom.
 - The same look in Settings and everything under it: Wi-Fi, Bluetooth, Files, Scraper, Recent games and the rest.
 - Colours of popular terminal schemes in **Settings > Appearance**, in any theme: Catppuccin, Dracula, Nord, Gruvbox,
   Solarized, Tokyo Night, Rosé Pine, One Dark, Ayu and Synthwave '84. **Background** and **Accent colour** are chosen
   separately; "Default" is MinUI's black, with the selected name in the text's own colour.
-- Font, Text size and the preview video settings are hidden in this look, where they do nothing.
 - Plainer system names:
 
 | PaperPlane | Here |
