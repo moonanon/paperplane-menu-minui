@@ -42,9 +42,10 @@ falls back to the theme alone. Other 640x480 devices with the same H700 chip may
    it onto the card your games are on, so its `Roms` folder joins the one already there.
 2. On the device, open **Ports** and run **Install MinUI Style**. It takes a few seconds and shows nothing while it works;
    if it can't install, PaperPlane shows an error.
-3. Restart, then choose **Settings > Appearance > Theme > MinUI Style**.
+3. Power the device off and on, then choose **Settings > Appearance > Theme > MinUI Style**.
+4. Power it off and on once more. Some of the changes don't show until you do.
 
-**To go back**, run **Remove MinUI Style** from Ports and restart.
+**To go back**, run **Remove MinUI Style** from Ports, then power the device off and on.
 
 **Before updating PaperPlane**, run Remove MinUI Style: this menu is built from v0.2.0 and may not suit a newer version.
 
